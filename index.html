@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner and Syllabus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <h2>StudyPlan</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+                <a href="#subjects" class="nav-link">▣ Subjects</a>
+                <a href="#schedule" class="nav-link">◷ Schedule</a>
+                <a href="#analysis" class="nav-link">✦ Analysis</a>
+                <a href="#progress" class="nav-link">▥ Progress</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Study smart.</p>
+                <p>Stay consistent.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="dashboard-header" id="dashboard">
+                <div>
+                    <h1>Study Dashboard</h1>
+                    <p>Plan your studies. Track your syllabus. Achieve your goals.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="#subjects" class="header-link">📚 Subjects</a>
+                    <a href="#schedule" class="header-link primary-link">＋ Study Schedule</a>
+                </div>
+            </section>
+
+            <section class="summary">
+                <div class="card card-purple"><span>Total Subjects</span><h2 id="totalSubjects">0</h2><p>Your learning subjects</p></div>
+                <div class="card card-green"><span>Total Topics</span><h2 id="totalTopics">0</h2><p>Topics in your syllabus</p></div>
+                <div class="card card-pink"><span>Completed Topics</span><h2 id="completedTopics">0</h2><p>Keep up the progress</p></div>
+                <div class="card card-orange"><span>Overall Progress</span><h2 id="progressValue">0%</h2><p>Syllabus completion</p></div>
+            </section>
+
+            <section class="backup-section">
+                <button type="button" id="exportPDF">Download Study Report (PDF)</button>
+                <button type="button" id="importData">Import My Data</button>
+               <input
+                type="file"
+                id="importFile"
+                accept=".pdf,application/pdf"
+                style="display: none;"
+            >
+            </section>
+
+            <section class="progress-section" id="progress">
+                <div class="section-title">
+                    <div><h2>Study Progress</h2><p>Track your overall syllabus completion.</p></div>
+                    <strong id="progressLabel">0%</strong>
+                </div>
+                <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+            </section>
+
+            <section class="form-section" id="subjects">
+                <h2>Add a Subject</h2>
+                <form id="subjectForm">
+                    <input type="text" id="subjectName" placeholder="Enter subject name" required>
+                    <input type="number" id="unitCount" placeholder="Number of units" min="1" required>
+                    <button type="submit">Add Subject</button>
+                </form>
+            </section>
+
+            <section class="subjects-section">
+                <h2>My Subjects and Syllabus</h2>
+                <div id="subjectsList"><p>No subjects added yet.</p></div>
+            </section>
+
+            <section class="schedule-section" id="schedule">
+                <h2>Daily Study Schedule</h2>
+                <p class="section-description">Organize your daily learning activities.</p>
+                <form id="scheduleForm">
+                    <input type="date" id="studyDate" required>
+                    <input type="text" id="scheduleSubject" placeholder="Subject name" required>
+                    <input type="text" id="scheduleTopic" placeholder="Topic to study" required>
+                    <label for="startTime">Start Time</label><input type="time" id="startTime" required>
+                    <label for="endTime">End Time</label><input type="time" id="endTime" required>
+                    <button type="submit">Add to Schedule</button>
+                </form>
+                <h3 class="schedule-heading">My Daily Tasks</h3>
+                <div id="scheduleList"><p>No study tasks scheduled yet.</p></div>
+            </section>
+
+            <!-- NEW: STUDY MATERIAL ANALYSIS -->
+            <section class="analysis-section" id="analysis">
+                <div class="analysis-heading">
+                    <div>
+                        <span class="analysis-eyebrow">SMART STUDY PLANNING</span>
+                        <h2>Study Material Analysis</h2>
+                        <p>Upload your notes and turn the content into an editable study timetable.</p>
+                    </div>
+                    <span class="analysis-icon">✦</span>
+                </div>
+
+                <div class="analysis-upload-card">
+                    <label for="analysisFile" class="upload-dropzone">
+                        <span class="upload-symbol">⬆</span>
+                        <strong>Choose your study material</strong>
+                        <span>PDF, Word document, or photo of notes</span>
+                        <span class="upload-types">PDF · DOCX · JPG · PNG · TXT</span>
+                    </label>
+                    <input type="file" id="analysisFile" accept=".pdf,.docx,.txt,image/png,image/jpeg,image/webp" hidden>
+                    <p id="analysisFileName" class="analysis-file-name">No file selected</p>
+
+<div class="analysis-settings">
+    <label>Subject name
+        <input type="text" id="analysisSubject" placeholder="e.g. Database Management Systems">
+    </label>
+
+    <label>Start date
+        <input type="date" id="analysisStartDate">
+    </label>
+
+    <label>End date
+        <input type="date" id="analysisEndDate">
+    </label>
+
+    <label>Daily start time
+        <input type="time" id="analysisStartTime" value="17:00">
+    </label>
+
+    <label>Minutes per topic
+        <input type="number" id="analysisMinutes" min="15" max="180" value="45">
+    </label>
+</div>
+                    <button type="button" id="analyzeMaterial" class="analysis-primary-button">Analyse Material & Generate Schedule</button>
+                    <p id="analysisMessage" class="analysis-message" aria-live="polite"></p>
+                </div>
+
+                <div id="analysisResults" class="analysis-results" hidden>
+                    <div class="analysis-results-title">
+                        <div><h3>Generated Study Plan</h3><p>Edit any topic, date, or time before adding it to your planner.</p></div>
+                        <span id="analysisTopicCount" class="analysis-count">0 topics</span>
+                    </div>
+                    <div id="analysisTopicList"></div>
+                    <button type="button" id="addGeneratedSchedule" class="analysis-primary-button">Add All Tasks to My Schedule</button>
+                </div>
+            </section>
+
+            <footer class="page-footer">StudyPlan · Stay focused and keep learning.</footer>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
